@@ -25,7 +25,8 @@ public sealed class QueueServiceUtil : IQueueServiceUtil
         _config = config;
         _httpClientCache = httpClientCache;
 
-        _client = new AsyncSingleton<QueueServiceClient>(CreateClient);
+        _client = new AsyncSingleton<QueueServiceClient>(this,
+            static (state, token) => ((QueueServiceUtil)state).CreateClient(token));
     }
 
     private async ValueTask<QueueServiceClient> CreateClient(CancellationToken token)
