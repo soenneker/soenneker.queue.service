@@ -48,10 +48,7 @@ public sealed class QueueServiceUtil : IQueueServiceUtil
         return _client.Get(cancellationToken);
     }
 
-    public async ValueTask DisposeAsync()
-    {
-        await _client.DisposeAsync().NoSync();
-    }
+    public ValueTask DisposeAsync() => _client.DisposeAsync();
 
     public void Dispose()
     {
